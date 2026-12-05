@@ -7,11 +7,8 @@ import asyncio
 import logging
 import sys
 
-import nest_asyncio
 
 from config import settings
-
-nest_asyncio.apply()
 
 logging.basicConfig(
     level=logging.INFO,
