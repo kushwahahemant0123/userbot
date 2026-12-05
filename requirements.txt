@@ -12,9 +12,6 @@ telethon>=1.44.0
 # Async MongoDB driver (sessions, notes, filters, welcome). Pulls in pymongo.
 motor>=3.3.0
 
-# main.py -> nest_asyncio.apply()
-nest_asyncio>=1.5.8
-
 # userbot/modules/chatbot.py (Groq API calls) and utils/ai_chatbot.py
 aiohttp>=3.9.0
 
