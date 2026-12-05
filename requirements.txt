@@ -1,0 +1,27 @@
+# ───────────────────────────────────────────────
+# Avi Userhost Bot — requirements
+# Python 3.10+ recommended (3.12 tested pattern: imports checked via AST scan)
+#   pip install -r requirements.txt
+# ───────────────────────────────────────────────
+
+# Telegram client (bot + hosted userbots).
+# >= 1.44.0 is REQUIRED: older versions cannot read WordSeek's "rich message"
+# board, so AutoWord (.autoword) times out waiting for feedback.
+telethon>=1.44.0
+
+# Async MongoDB driver (sessions, notes, filters, welcome). Pulls in pymongo.
+motor>=3.3.0
+
+# main.py -> nest_asyncio.apply()
+nest_asyncio>=1.5.8
+
+# userbot/modules/chatbot.py (Groq API calls) and utils/ai_chatbot.py
+aiohttp>=3.9.0
+
+# userbot/modules/translate.py (.tr)  — importing it fails without these two,
+# and that import crashes the whole userbot loader (userbot/features.py).
+deep-translator>=1.11.4
+langdetect>=1.0.9
+
+# Optional: faster Telegram file transfers / encryption
+# cryptg

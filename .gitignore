@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Secrets / local config — NEVER commit these
+.env
+*.session
+*.session-journal
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,33 @@
+# Render Blueprint — Background Worker (recommended: always on, no web port needed).
+#
+# New + > Blueprint > pick this repo. Render will ask for the secret values below.
+#
+# Prefer the Free plan? Use a *Web Service* instead (type: web, plan: free) and add an
+# uptime pinger — see DEPLOY.md. Free web services sleep without incoming traffic.
+
+services:
+  - type: worker
+    name: avi-userhost-bot
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: API_ID
+        sync: false
+      - key: API_HASH
+        sync: false
+      - key: BOT_TOKEN
+        sync: false
+      - key: MONGO_URI
+        sync: false
+      - key: MONGO_DB
+        value: telethon_bot
+      - key: OWNER_ID
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: RESTORE_ON_START
+        value: "1"
